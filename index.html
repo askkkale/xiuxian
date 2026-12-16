@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>联机挂机修仙（纯前端单机预览版）</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="header-top">
+        <h1>联机挂机修仙</h1>
+        <div class="speed-box">
+          <span class="muted">时间倍率：</span>
+          <select id="timeScaleSelect">
+            <option value="1">1x（正常）</option>
+            <option value="10">10x（测试）</option>
+            <option value="100">100x（加速）</option>
+            <option value="1000">1000x（极速）</option>
+          </select>
+        </div>
+      </div>
+      <div class="world-bar" id="worldBar">天地初开，正在感应灵脉...</div>
+    </header>
+
+    <!-- 登录/注册面板 -->
+    <section id="authSection" class="card">
+      <div class="tabs">
+        <button id="tabRegister" class="tab active" type="button">注册入道</button>
+        <button id="tabLogin" class="tab" type="button">已有道号登录</button>
+      </div>
+      <form id="authForm" class="form">
+        <label>
+          <span>道号（2~20 字）</span>
+          <input id="usernameInput" type="text" required minlength="2" maxlength="20" placeholder="例如：清风道人" />
+        </label>
+        <label>
+          <span>密令（4~64 位，本地存档可随便填）</span>
+          <input id="passwordInput" type="password" required minlength="4" maxlength="64" placeholder="例如：123456" />
+        </label>
+        <button id="authSubmitBtn" class="btn primary" type="submit">注册并降生</button>
+      </form>
+      <p id="authMsg" class="msg"></p>
+      <div id="quickAccountsBox" class="quick-box hidden">
+        <div class="muted" style="font-size:12px;margin-bottom:6px;">本机已有道友（点击直接切换，方便测试多角色同界开拓）：</div>
+        <div id="quickAccountsList" class="tag-list"></div>
+      </div>
+    </section>
+
+    <!-- 主游戏面板 -->
+    <main id="gameSection" class="hidden">
+      <div class="top-actions">
+        <span id="welcomeText"></span>
+        <div class="top-btns">
+          <button id="exportSaveBtn" class="btn ghost small" type="button">导出存档</button>
+          <button id="resetWorldBtn" class="btn ghost small danger-text" type="button">清空重开</button>
+          <button id="logoutBtn" class="btn ghost small" type="button">切换道号</button>
+        </div>
+      </div>
+
+      <!-- 离线/挂机结算提示 -->
+      <div id="settleBanner" class="banner hidden"></div>
+
+      <!-- 角色修为面板 -->
+      <section class="card">
+        <h2>修士本命</h2>
+        <div class="grid-2">
+          <div><span class="muted">当前境界：</span><strong id="realmLabel">-</strong></div>
+          <div><span class="muted">当前状态：</span><strong id="statusLabel">-</strong></div>
+          <div><span class="muted">当前灵石：</span><strong id="stoneVal">0</strong></div>
+          <div><span class="muted">基础战力：</span><strong id="powerVal">0</strong></div>
+        </div>
+
+        <div class="progress-wrap">
+          <div class="progress-head">
+            <span>修为进度</span>
+            <span id="cultText">0 / 0</span>
+          </div>
+          <div class="progress-bar">
+            <div id="cultBar" class="progress-fill" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <div class="rates">
+          <span>修炼速率：<strong id="cultRate">0</strong> /秒</span>
+          <span>灵石产出：<strong id="stoneRate">0</strong> /秒</span>
+        </div>
+
+        <div class="btn-row">
+          <button id="refreshBtn" class="btn" type="button">吐纳结算</button>
+          <button id="breakthroughBtn" class="btn primary" type="button" disabled>小层突破</button>
+        </div>
+        <p id="actionMsg" class="msg"></p>
+      </section>
+
+      <!-- 所在地点与点位面板 -->
+      <section class="card">
+        <h2>所在天地</h2>
+        <div class="grid-2">
+          <div><span class="muted">地名：</span><strong id="locName">-</strong></div>
+          <div><span class="muted">开拓者：</span><strong id="locPioneer">-</strong></div>
+          <div><span class="muted">区域灵气：</span><strong id="locAura">-</strong></div>
+          <div><span class="muted">常规妖兽：</span><strong id="locBeast">-</strong></div>
+          <div><span class="muted">区域资源：</span><strong id="locResource">-</strong></div>
+          <div><span class="muted">所占点位：</span><strong id="mySpot">-</strong></div>
+        </div>
+
+        <h3>本区点位一览</h3>
+        <ul id="spotList" class="plain-list"></ul>
+
+        <h3>相邻天地</h3>
+        <div id="neighborList" class="tag-list"></div>
+      </section>
+
+      <!-- 修炼日志 -->
+      <section class="card">
+        <h2>道途纪要（最近 10 条）</h2>
+        <ul id="logList" class="plain-list">
+          <li class="muted">暂无纪要</li>
+        </ul>
+      </section>
+    </main>
+  </div>
+
+  <!-- 无构建纯静态加载顺序（兼容双击 index.html 与 GitHub Pages） -->
+  <script src="./js/config.js"></script>
+  <script src="./js/rng.js"></script>
+  <script src="./js/engine.js"></script>
+  <script src="./js/map.js"></script>
+  <script src="./js/items.js"></script>
+  <script src="./js/tribulation.js"></script>
+  <script src="./js/emperor.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>
